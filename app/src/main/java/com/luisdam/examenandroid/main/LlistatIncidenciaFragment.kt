@@ -1,22 +1,22 @@
 package com.luisdam.examenandroid.main
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import androidx.navigation.fragment.findNavController
+import androidx.lifecycle.Observer
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.luisdam.examenandroid.R
+import com.luisdam.examenandroid.data.model.AlumneIncidencia
+import com.luisdam.examenandroid.data.model.IncidenciesAdapter
 import com.luisdam.examenandroid.databinding.FragmentLlistatIncidenciaBinding
 import com.luisdam.examenandroid.viewmodel.IncidenciesViewModel
-import kotlin.getValue
 
-class LlistatIncidenciaFragment : Fragment () {
+class LlistatIncidenciaFragment : Fragment() {
 
     private lateinit var binding: FragmentLlistatIncidenciaBinding
+    private lateinit var adapter: IncidenciesAdapter
     private val sharedViewModel: IncidenciesViewModel by activityViewModels()
 
     override fun onCreateView(
@@ -28,15 +28,44 @@ class LlistatIncidenciaFragment : Fragment () {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        adapter = IncidenciesAdapter(emptyList()) { incidencia ->
+            sharedViewModel.eliminarIncidencia(incidencia)
+        }
+
+        binding.recyclerIncidencies.layoutManager = LinearLayoutManager(requireContext())
+        binding.recyclerIncidencies.adapter = adapter
+
+        sharedViewModel.allIncidencies.observe(viewLifecycleOwner, Observer { entities ->
+            val incidencies = convertirEntitiesAModelos(entities)
+            adapter.updateList(incidencies)
+        })
 
         binding.btnBuscar.setOnClickListener {
             val nom = binding.inputNom.text.toString()
-
-            val incidencies = sharedViewModel.buscarIncidenciesPerNom(nom)
-
-            binding.recyclerIncidencies.layoutManager = LinearLayoutManager(requireContext())
-            binding.recyclerIncidencies.adapter = IncidenciesAdapter(incidencies)
+            if (nom.isNotBlank()) {
+                sharedViewModel.buscarIncidenciesPerNom(nom).observe(viewLifecycleOwner, Observer { entities ->
+                    val incidencies = convertirEntitiesAModelos(entities)
+                    adapter.updateList(incidencies)
+                })
+            } else {
+                sharedViewModel.allIncidencies.observe(viewLifecycleOwner, Observer { entities ->
+                    val incidencies = convertirEntitiesAModelos(entities)
+                    adapter.updateList(incidencies)
+                })
+            }
         }
     }
 
+    private fun convertirEntitiesAModelos(entities: List<com.luisdam.examenandroid.data.db.AlumneEntity>): List<AlumneIncidencia> {
+        return entities.map { entity ->
+            AlumneIncidencia(
+                id = entity.id,
+                nom = entity.nom,
+                descripcio = entity.descripcio,
+                categoria = entity.categoria
+            )
+        }
+    }
 }

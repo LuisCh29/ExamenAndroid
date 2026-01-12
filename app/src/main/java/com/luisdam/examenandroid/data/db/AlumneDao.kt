@@ -6,7 +6,6 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import com.luisdam.examenandroid.data.model.AlumneIncidencia
 
 @Dao
 interface AlumneDao {
@@ -14,10 +13,10 @@ interface AlumneDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertIncidencia(incidencia: AlumneEntity)
 
-    @Query("SELECT * FROM incidencies")
+    @Query("SELECT * FROM Incidencies")
     fun getAllIncidencies(): LiveData<List<AlumneEntity>>
 
-    @Query("SELECT * FROM incidencies WHERE nom = :nom")
+    @Query("SELECT * FROM Incidencies WHERE nom = :nom")
     fun getIncidenciesByNom(nom: String): LiveData<List<AlumneEntity>>
 
     @Delete

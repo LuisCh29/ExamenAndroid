@@ -1,19 +1,18 @@
 package com.luisdam.examenandroid.main
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import androidx.navigation.fragment.findNavController
 import com.luisdam.examenandroid.R
+import com.luisdam.examenandroid.data.model.CategoriaIncidencia
 import com.luisdam.examenandroid.databinding.FragmentNovaIncidenciaBinding
 import com.luisdam.examenandroid.viewmodel.IncidenciesViewModel
-import kotlin.getValue
 
-class LlistatFragment : Fragment() {
+class NovaIncidenciaFragment : Fragment() {
 
     private lateinit var binding: FragmentNovaIncidenciaBinding
     private val sharedViewModel: IncidenciesViewModel by activityViewModels()
@@ -27,34 +26,29 @@ class LlistatFragment : Fragment() {
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-
-        sharedViewModel.alumneSeleccionat.observe(viewLifecycleOwner) { alumne ->
-            if (alumne != null) {
-                binding.nom.text = alumne.nom
-                binding.incidencia.text = alumne.incidencia
-                binding.gravetat.text = alumne.incidencia.gravetat
-            }
-        }
+        super.onViewCreated(view, savedInstanceState)
 
         binding.btnAfegir.setOnClickListener {
             val nom = binding.nom.text.toString()
-            val incidencia = binding.incidencia.text.toString()
+            val descripcio = binding.incidencia.text.toString()
 
-            if (nom.isBlank() || incidencia.isBlank()) {
+            val categoria = when (binding.radioGroupGravetat.checkedRadioButtonId) {
+                R.id.radio_lleu -> CategoriaIncidencia.LLEU
+                R.id.radio_greu -> CategoriaIncidencia.GREU
+                else -> null
+            }
+
+            if (nom.isBlank() || descripcio.isBlank() || categoria == null) {
                 Toast.makeText(requireContext(), "Cal omplir tots els camps", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            sharedViewModel.afegirIncidencia(nom, descripcio, gravetat)
+            sharedViewModel.afegirIncidencia(nom, descripcio, categoria)
             Toast.makeText(requireContext(), "Incidència afegida", Toast.LENGTH_SHORT).show()
 
             binding.nom.setText("")
             binding.incidencia.setText("")
+            binding.radioGroupGravetat.clearCheck()
         }
-
-        binding.btnAnarIncidencies.setOnClickListener {
-            findNavController().navigate(R.id.action_novaIncidencia_to_llistatIncidencies)
-        }
-
     }
 }

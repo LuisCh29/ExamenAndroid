@@ -15,6 +15,10 @@ class AlumneRepository(
         database.alumneDao().insertIncidencia(incidencia)
     }
 
+    suspend fun deleteIncidencia(incidencia: AlumneEntity) = withContext(ioDispatcher) {
+        database.alumneDao().deleteIncidencia(incidencia)
+    }
+
     fun getAllIncidencies() = database.alumneDao().getAllIncidencies()
 
     fun getIncidenciesByNom(nom: String) = database.alumneDao().getIncidenciesByNom(nom)

@@ -5,22 +5,33 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="12dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:background="?android:attr/selectableItemBackground">
 
         <TextView
             android:id="@+id/textNom"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
+            android:layout_weight="2"
             android:text="Nom"
             android:textStyle="bold"/>
 
         <TextView
             android:id="@+id/textIncidencia"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="3"
             android:text="Incidència"
-            android:textSize="16sp"/>
+            android:textSize="14sp"
+            android:maxLines="2"/>
+
+        <TextView
+            android:id="@+id/textGravetatIncidencia"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Gravetat"
+            android:textSize="12sp"/>
 
     </LinearLayout>
 </layout>

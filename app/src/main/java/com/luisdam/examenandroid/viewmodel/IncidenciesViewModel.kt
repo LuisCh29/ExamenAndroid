@@ -1,7 +1,6 @@
 package com.luisdam.examenandroid.viewmodel
 
 import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.luisdam.examenandroid.data.db.AlumneEntity
@@ -12,19 +11,28 @@ import kotlinx.coroutines.launch
 
 class IncidenciesViewModel(private val repository: AlumneRepository) : ViewModel() {
 
-    private val _alumneSeleccionat = MutableLiveData<AlumneIncidencia?>()
-    val alumneSeleccionat: LiveData<AlumneIncidencia?> = _alumneSeleccionat
+    val allIncidencies: LiveData<List<AlumneEntity>> = repository.getAllIncidencies()
 
-    val allIncidencies = repository.getAllIncidencies()
-
-    fun afegirIncidencia(nom: String, descripcio: String, gravetat: CategoriaIncidencia) {
+    fun afegirIncidencia(nom: String, descripcio: String, categoria: CategoriaIncidencia) {
         viewModelScope.launch {
             val entity = AlumneEntity(
                 nom = nom,
                 descripcio = descripcio,
-                categoria = gravetat
+                categoria = categoria
             )
             repository.insertIncidencia(entity)
+        }
+    }
+
+    fun eliminarIncidencia(incidencia: AlumneIncidencia) {
+        viewModelScope.launch {
+            val entity = AlumneEntity(
+                id = incidencia.id,
+                nom = incidencia.nom,
+                descripcio = incidencia.descripcio,
+                categoria = incidencia.categoria
+            )
+            repository.deleteIncidencia(entity)
         }
     }
 
