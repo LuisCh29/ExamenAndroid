@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/navigation"
+    app:startDestination="@id/alumne">
+
+    <fragment
+        android:id="@+id/llistat"
+        android:name="com.luisdam.examenandroid.main.NovaIncidenciaFragment"
+        android:label="fragment_nova_incidencia"
+        tools:layout="@layout/fragment_nova_incidencia">
+
+        <action
+            android:id="@+id/action_novaIncidencia_to_llistatIncidencies"
+            app:destination="@id/llistat" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/alumne"
+        android:name="com.luisdam.examenandroid.main.LlistatIncidenciaFragment"
+        android:label="fragment_llistat_incidencia"
+        tools:layout="@layout/fragment_llistat_incidencia">
+
+        <action
+            android:id="@+id/action_llistatIncidencies_to_novaIncidencia"
+            app:destination="@id/alumne" />
+
+    </fragment>
+
+
+</navigation>
