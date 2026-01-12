@@ -17,4 +17,5 @@ class AlumneRepository(
 
     fun getAllIncidencies() = database.alumneDao().getAllIncidencies()
 
+    fun getIncidenciesByNom(nom: String) = database.alumneDao().getIncidenciesByNom(nom)
 }

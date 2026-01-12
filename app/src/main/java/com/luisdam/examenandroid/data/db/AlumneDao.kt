@@ -17,11 +17,9 @@ interface AlumneDao {
     @Query("SELECT * FROM incidencies")
     fun getAllIncidencies(): LiveData<List<AlumneEntity>>
 
-    @Query("SELECT * FROM incidencies WHERE nom :nom")
-    fun getIncidenciesByNom(nom)
+    @Query("SELECT * FROM incidencies WHERE nom = :nom")
+    fun getIncidenciesByNom(nom: String): LiveData<List<AlumneEntity>>
 
     @Delete
-    suspend fun deleteIncidencia(incidencia: AlumneIncidencia)
-
-
+    suspend fun deleteIncidencia(incidencia: AlumneEntity)
 }

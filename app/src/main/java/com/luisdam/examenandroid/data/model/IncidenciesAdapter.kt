@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.luisdam.examenandroid.databinding.ItemIncidenciaBinding
 
 class IncidenciesAdapter(
-    private val notes: List<AlumneIncidencia>
+    private val incidencies: List<AlumneIncidencia>
 ) : RecyclerView.Adapter<IncidenciesAdapter.IncidenciesViewHolder>() {
 
     inner class IncidenciesViewHolder(val binding: ItemIncidenciaBinding)
@@ -20,11 +20,11 @@ class IncidenciesAdapter(
     }
 
     override fun onBindViewHolder(holder: IncidenciesViewHolder, position: Int) {
-        val incidencies = incidencies[position]
-        holder.binding.textNom.text = nom.incidencies
-        holder.binding.textIncidencia.text = incidencies.toString()
-        holder.binding.textGravetatIncidencia.text = CategoriaIncidencia.entries
+        val incidencia = incidencies[position]
+        holder.binding.textNom.text = incidencia.nom
+        holder.binding.textIncidencia.text = incidencia.descripcio
+        holder.binding.textGravetatIncidencia.text = incidencia.categoria.name
     }
 
-    override fun getItemCount(): Int = notes.size
+    override fun getItemCount(): Int = incidencies.size
 }

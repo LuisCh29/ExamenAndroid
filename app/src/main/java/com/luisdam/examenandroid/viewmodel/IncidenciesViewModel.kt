@@ -3,36 +3,32 @@ package com.luisdam.examenandroid.viewmodel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.luisdam.examenandroid.data.db.AlumneEntity
 import com.luisdam.examenandroid.data.model.AlumneIncidencia
+import com.luisdam.examenandroid.data.model.CategoriaIncidencia
 import com.luisdam.examenandroid.data.repository.AlumneRepository
+import kotlinx.coroutines.launch
 
-class IncidenciesViewModel (private val repository: AlumneRepository) : ViewModel(){
+class IncidenciesViewModel(private val repository: AlumneRepository) : ViewModel() {
 
-    private val _alumnes = MutableLiveData<List<AlumneEntity>>()
-    val alumnes: LiveData<List<AlumneEntity>> = _alumnes
+    private val _alumneSeleccionat = MutableLiveData<AlumneIncidencia?>()
+    val alumneSeleccionat: LiveData<AlumneIncidencia?> = _alumneSeleccionat
 
-    private val _alumneSeleccionat = MutableLiveData<AlumneEntity?>()
-    val alumneSeleccionat: LiveData<AlumneEntity?> = _alumneSeleccionat
+    val allIncidencies = repository.getAllIncidencies()
 
-
-    fun seleccionarAlumne(alumne: AlumneEntity) {
-        _alumneSeleccionat.value = alumne
-    }
-
-    fun afegirIncidencia(nom: String, descripcio: String, gravetat: AlumneIncidencia) {
-        _alumneSeleccionat.value?.let {
-            it.incidencies.add(AlumneIncidencia(nom, descripcio, gravetat.incidencia))
-            _alumneSeleccionat.value = it
+    fun afegirIncidencia(nom: String, descripcio: String, gravetat: CategoriaIncidencia) {
+        viewModelScope.launch {
+            val entity = AlumneEntity(
+                nom = nom,
+                descripcio = descripcio,
+                categoria = gravetat
+            )
+            repository.insertIncidencia(entity)
         }
     }
 
-    fun buscarIncidenciesPerNom(nom: String): List<AlumneIncidencia> {
-        val alumne = _alumnes.value?.find { it.nom.equals(nom, true) }
-        return alumne?.incidencies ?: emptyList()
-    }
-
-    fun eliminarIncidencia(){
-
+    fun buscarIncidenciesPerNom(nom: String): LiveData<List<AlumneEntity>> {
+        return repository.getIncidenciesByNom(nom)
     }
 }
